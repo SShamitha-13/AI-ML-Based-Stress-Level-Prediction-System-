@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stress Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="result-page">
+
+<div class="result-container">
+
+    <h1>Mental Health Analysis Report</h1>
+
+    <!-- REPORT CARD -->
+    <div class="report-card">
+        <h2>Your Stress Level:</h2>
+        <h3 class="{{ advice.level }}">{{ prediction }}</h3>
+        <p>Stress Score: {{ score }}%</p>
+    </div>
+
+    <!-- CHART -->
+    <div class="chart-box">
+        <canvas id="stressChart"></canvas>
+    </div>
+    <div class="meter">
+    <div class="meter-fill" id="meterFill">
+        {{ score }}%
+    </div>
+</div>
+<script>
+document.getElementById("meterFill").style.width = "{{ score }}%";
+</script>
+{% if score <= 30 %}
+        <p class="low">Low Stress Level</p>
+
+    {% elif score <= 65 %}
+        <p class="medium">Medium Stress Level</p>
+
+    {% elif score <= 80 %}
+        <p class="high">High Stress Level</p>
+
+    {% else %}
+        <p class="very_high">Very High Stress Level</p>
+
+    {% endif %}
+</div>
+
+    <!-- ADVICE SECTION -->
+    <div class="advice-box">
+        <h3>{{ advice.message }}</h3>
+
+        <ul>
+            {% for tip in advice.tips %}
+                <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if advice.show_precautions %}
+            <button class="precaution-btn" onclick="showPrecautions()">
+                More Precautions at Home
+            </button>
+        {% endif %}
+
+        {% if advice.doctor %}
+            <div class="doctor-warning">
+                {{ advice.doctor }}
+            </div>
+        {% endif %}
+    </div>
+    
+
+    <!-- PRECAUTIONS -->
+    <div id="precautions" class="precautions">
+        <h3>Precautions at Home</h3>
+        <ul>
+            <li>Meditation: 4-7-8 Breathing (inhale 4s, hold 7s, exhale 8s).</li>
+            <br>
+            <li>Yoga asanas: Child’s Pose (Balasana) & Corpse Pose (Savasana) & Legs-Up-the-Wall (Viparita Karani).</li>
+            <br>
+            <li>Fruits: Citrus (oranges, lemons), bananas, avocados, and berries (strawberries, blueberries).<br><br>
+                Nuts: Almonds (for magnesium and vitamin E), and cashews/walnuts (for zinc and omega-3s).<br><br>
+                Vegetables: Leafy greens (spinach, broccoli, cauliflower), root vegetables (sweet potatoes, carrots, beetroot).</li>
+                <br>
+            <li>Maintain proper Sleep Routine Min 5-7 hours.</li>
+            <br>
+            <li>Light Walking / Exercise Daily.</li>
+        </ul>
+    </div>
+    <script>
+const score = Number("{{ score|default(0) }}");
+
+const ctx = document.getElementById('stressChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Stress Score'],
+        datasets: [{
+            label: 'Mental Stress Level',
+            data: [score],
+            backgroundColor: '#0984e3',
+            borderRadius: 10,
+            barThickness: 80
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+
+
+function showPrecautions() {
+    document.getElementById("precautions").style.display = "block";
+}
+</script>
+
+<!-- PERSONALIZED SUGGESTIONS -->
+
+<div class="advice-box">
+
+    <h3>Personalized Suggestions</h3>
+
+    <ul>
+
+        {% if values.sleep == "0" %}
+            <li>😴 You are sleeping less than 5 hours. Improve your sleep routine.</li>
+        {% endif %}
+
+        {% if values.exercise == "0" %}
+            <li>🏃 Lack of exercise increases stress. Try walking or meditation daily.</li>
+        {% endif %}
+
+        {% if values.water == "0" %}
+            <li>💧 Low water intake can affect mental health. Drink more water daily.</li>
+        {% endif %}
+
+        {% if values.overthinking == "2" %}
+            <li>🧠 Frequent overthinking detected. Practice mindfulness exercises.</li>
+        {% endif %}
+
+        {% if values.anxious == "3" %}
+            <li>⚠️ Severe anxiety signs detected. Consider professional counseling.</li>
+        {% endif %}
+
+        {% if values.social == "3" %}
+            <li>🤝 Avoiding social interaction may worsen stress. Stay connected with loved ones.</li>
+        {% endif %}
+
+    </ul>
+
+</div>
+{% if advice.level == "medium" or advice.level == "high" or advice.level == "very_high" %}
+
+<div class="advice-box">
+
+    <h3>Nearby Mental Health Support</h3>
+
+    <ul>
+
+        <li>
+            🏥 
+            <a href="https://mindandbrainhospital.in/" target="_blank">
+                Mind and Brain Hospital
+            </a>
+            - Sahakar Nagar
+        </li>
+
+        <li>
+            🧠 
+            <a href="https://www.sukoonhealth.com/" target="_blank">
+                Sukoon Psychiatry Centre
+            </a>
+            - New BEL Road
+        </li>
+
+        <li>
+            💬 
+            <a href="https://www.maargamindcare.com/bangalore" target="_blank">
+                Maarga Mind Care
+            </a>
+            - Yelahanka
+        </li>
+
+        <li>
+            🛋️ 
+            <a href="https://trinethrawellness.com/" target="_blank">
+                TriNethra Wellness
+            </a>
+            - RMV 2nd Stage
+        </li>
+
+    </ul>
+
+    <div class="doctor-warning">
+        ⚠️ Please consult a psychiatrist or therapist immediately for proper evaluation and treatment.
+    </div>
+
+    <!-- BACK BUTTON -->
+    <a href="/form" class="back-btn">🔙 Try Again</a>
+
+</div>
+
+
+
+</div>
+
+{% endif %}
+
+</body>
+</html>

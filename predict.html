@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stress Prediction Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .form-container {
+            max-width: 700px;
+            margin: auto;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #ff4b4b;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            height: 10px;
+            width: 0%;
+            background: green;
+        }
+    </style>
+</head>
+
+<body class="predict-page">
+
+<div class="form-container">
+    <h1>Stress Level Prediction Form</h1>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <form action="/predict" method="POST" oninput="updateProgress()">
+
+        <!-- QUESTIONS START -->
+
+        <label>1. Gender</label>
+        <select name="gender" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Male</option>
+            <option value="1">Female</option>
+            <option value="2">Other</option>
+        </select>
+
+        <label>2. Age</label>
+        <select name="age" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Below 18</option>
+            <option value="1">18-25</option>
+            <option value="2">26-35</option>
+            <option value="3">36+</option>
+        </select>
+
+        <label>3. Employment Status</label>
+        <select name="employment" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Student</option>
+            <option value="1">Employed</option>
+            <option value="2">Unemployed</option>
+        </select>
+
+        <label>4. How likely do you feel vulnerable or lonely?</label>
+        <select name="lonely" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Often</option>
+            <option value="3">Always</option>
+        </select>
+
+        <label>5. Sleep hours</label>
+        <select name="sleep" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Less than 5</option>
+            <option value="1">5-7</option>
+            <option value="2">7-9</option>
+            <option value="3">More than 9</option>
+        </select>
+
+        <label>6. Work/Study hours</label>
+        <select name="work" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Less than 4</option>
+            <option value="1">4-8</option>
+            <option value="2">8-12</option>
+            <option value="3">12+</option>
+        </select>
+
+        <label>7. Exercise/meditation</label>
+        <select name="exercise" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">1-2 Times</option>
+            <option value="2">3-5 Times</option>
+            <option value="3">Daily</option>
+        </select>
+
+        <label>8. Feel anxious?</label>
+        <select name="anxious" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Rarely</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Often</option>
+            <option value="3">Always</option>
+        </select>
+
+        <label>9. Trouble sleeping?</label>
+        <select name="trouble_sleep" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Frequently</option>
+        </select>
+
+        <label>10. Avoid social interaction?</label>
+        <select name="social" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">Rarely</option>
+            <option value="2">Often</option>
+            <option value="3">Always</option>
+        </select>
+
+        <label>11. Difficulty concentrating?</label>
+        <select name="concentration" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Often</option>
+        </select>
+
+        <label>12. Overthinking?</label>
+        <select name="overthinking" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Rarely</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Frequently</option>
+        </select>
+
+        <label>13. Restlessness?</label>
+        <select name="restless" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Frequently</option>
+        </select>
+
+        <label>14. Water intake</label>
+        <select name="water" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Less than 1L</option>
+            <option value="1">1-2L</option>
+            <option value="2">2-3L</option>
+            <option value="3">3L+</option>
+        </select>
+
+        <label>15. Rapid heartbeat?</label>
+        <select name="heartbeat" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Never</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Often</option>
+        </select>
+
+        <label>16. Overwhelmed?</label>
+        <select name="responsibility" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Rarely</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Frequently</option>
+        </select>
+
+        <label>17. Financial stress?</label>
+        <select name="financial" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">No</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Yes</option>
+        </select>
+
+        <label>18. Emotionally drained?</label>
+        <select name="drained" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Rarely</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Often</option>
+        </select>
+
+        <label>19. Irritated?</label>
+        <select name="irritated" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Rarely</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Frequently</option>
+        </select>
+
+        <label>20. Sad/unmotivated?</label>
+        <select name="sad" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Rarely</option>
+            <option value="1">Sometimes</option>
+            <option value="2">Often</option>
+        </select>
+
+        <label>21. Support system?</label>
+        <select name="support" required>
+            <option value="" disabled selected>Select Option</option>
+            <option value="0">Very Supported</option>
+            <option value="1">Moderately Supported</option>
+            <option value="2">Poorly Supported</option>
+            <option value="3">Not Supported</option>
+        </select>
+
+        <button type="submit">Predict Stress Level</button>
+
+    </form>
+</div>
+
+<script>
+function updateProgress() {
+    const selects = document.querySelectorAll("select");
+    let filled = 0;
+
+    selects.forEach(s => {
+        if (s.value !== "") filled++;
+    });
+
+    let percent = (filled / selects.length) * 100;
+    document.getElementById("progress").style.width = percent + "%";
+}
+</script>
+
+</body>
+</html>

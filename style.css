@@ -1,0 +1,336 @@
+body{
+    margin:0;
+    font-family:'Segoe UI';
+}
+
+/* LANDING PAGE */
+
+.landing-page{
+    background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1506126613408-eca07ce68773');
+    background-size:cover;
+    background-position:center;
+    height:100vh;
+}
+
+.hero-section{
+    text-align:center;
+    color:white;
+    padding-top:200px;
+}
+
+.hero-section h1{
+    font-size:55px;
+}
+
+.hero-section p{
+    font-size:22px;
+    width:60%;
+    margin:auto;
+}
+
+.hero-section button{
+    margin-top:30px;
+    padding:15px 40px;
+    font-size:18px;
+    border:none;
+    background:#00b894;
+    color:white;
+    border-radius:10px;
+}
+
+/* FORM PAGE */
+
+.form-container{
+    width:70%;
+    margin:30px auto;
+    padding:30px;
+    background:#f4f7fc;
+    border-radius:15px;
+}
+
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:20px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    margin-top:30px;
+    padding:15px;
+    background:#0984e3;
+    color:white;
+    border:none;
+    border-radius:10px;
+}
+
+/* RESULT PAGE */
+
+/* RESULT PAGE */
+
+.result-page{
+    background: linear-gradient(135deg,#dfe9f3,#ffffff);
+    min-height: 100vh;
+    padding: 50px;
+}
+
+.result-container{
+    width: 75%;
+    margin: auto;
+    text-align: center;
+}
+
+.result-container h1{
+    font-size: 40px;
+    margin-bottom: 30px;
+    color: #2d3436;
+}
+
+.report-card{
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+}
+
+.report-card h2{
+    color: #636e72;
+    margin-bottom: 10px;
+}
+
+.report-card h3{
+    color: #0984e3;
+    font-size: 32px;
+}
+
+.report-card p{
+    margin-top: 10px;
+    font-size: 18px;
+    color: #555;
+}
+
+.chart-box{
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+    width: 100%;
+    height: 450px;
+}
+
+#stressChart{
+    width: 100% !important;
+    height: 100% !important;
+}
+/* 🔥 ADVICE SECTION */
+
+.advice-box{
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    margin-top: 30px;
+    text-align: left;
+}
+
+.advice-box h3{
+    color: #2d3436;
+    margin-bottom: 15px;
+}
+
+.advice-box ul{
+    padding-left: 20px;
+}
+
+.advice-box li{
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+/* 🎯 BUTTON */
+
+.precaution-btn{
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #00b894;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.precaution-btn:hover{
+    background: #019875;
+}
+
+/* ⚠️ DOCTOR WARNING */
+
+.doctor-warning{
+    margin-top: 20px;
+    padding: 15px;
+    background: #ffe6e6;
+    color: #d63031;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+/* 🧘 PRECAUTIONS BOX */
+
+.precautions{
+    margin-top: 20px;
+    padding: 20px;
+    background: #f1f2f6;
+    border-radius: 10px;
+    display: none;
+}
+
+.precautions ul{
+    padding-left: 20px;
+}
+
+/* 📊 STRESS LEVEL COLORS */
+
+.low{
+    color: #00b894;
+}
+
+.medium{
+    color: #fdcb6e;
+}
+
+.high{
+    color: #e17055;
+}
+
+.very_high{
+    color: #d63031;
+}
+
+/* 🎯 BACK BUTTON */
+
+.back-btn{
+    margin-top: 30px;
+    display: inline-block;
+    padding: 12px 25px;
+    background: #0984e3;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+}
+/* STRESS METER */
+
+.meter{
+    width: 100%;
+    height: 40px;
+    background: #dfe6e9;
+    border-radius: 30px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.meter-fill{
+    height: 100%;
+    width: 0%;
+    text-align: center;
+    line-height: 40px;
+    color: white;
+    font-weight: bold;
+    transition: width 1s ease-in-out;
+
+    background: linear-gradient(
+        to right,
+        #00b894,
+        #fdcb6e,
+        #e17055,
+        #d63031
+    );
+}
+
+/* LEVEL COLORS */
+
+.low{
+    color: #00b894;
+    font-weight: bold;
+}
+
+.medium{
+    color: #fdcb6e;
+    font-weight: bold;
+}
+
+.high{
+    color: #e17055;
+    font-weight: bold;
+}
+
+.very_high{
+    color: #d63031;
+    font-weight: bold;
+}
+/* PERSONALIZED SUGGESTIONS */
+
+.advice-box{
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    text-align: left;
+}
+
+.advice-box h3{
+    color: #2d3436;
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.advice-box ul{
+    padding-left: 20px;
+}
+
+.advice-box li{
+    margin-bottom: 12px;
+    font-size: 17px;
+    color: #444;
+    line-height: 1.6;
+}
+
+/* STRESS METER */
+
+.meter{
+    width: 100%;
+    height: 35px;
+    background: #dfe6e9;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.meter-fill{
+    height: 100%;
+    line-height: 35px;
+    text-align: center;
+    color: white;
+    font-weight: bold;
+    background: linear-gradient(to right, #00b894, #fdcb6e, #d63031);
+}
+
+/* MOTIVATIONAL QUOTE */
+
+.quote-box{
+    font-style: italic;
+    font-size: 20px;
+    color: #636e72;
+    text-align: center;
+    padding: 15px;
+}
